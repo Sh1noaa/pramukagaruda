@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramuka Garuda - Sebuah Perjalanan</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --biru-dalam: #1a365d;
+            --biru-sedang: #2c5282;
+            --biru-muda: #63b3ed;
+            --biru-sangat-muda: #ebf4ff;
+            --putih: #ffffff;
+            --cream: #f7fafc;
+            --teks-gelap: #1a202c;
+            --teks-sedang: #4a5568;
+            --shadow-halus: 0 10px 40px rgba(26, 54, 93, 0.08);
+            --shadow-sedang: 0 20px 60px rgba(26, 54, 93, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--putih);
+            color: var(--teks-gelap);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVIGASI ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26, 54, 93, 0.06);
+            z-index: 1000;
+            padding: 0 3rem;
+            transition: all 0.3s ease;
+        }
+
+        nav .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--biru-dalam);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        nav .logo span {
+            color: var(--biru-muda);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--teks-sedang);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--biru-muda);
+            border-radius: 1px;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--biru-dalam);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        nav .menu-toggle span {
+            width: 26px;
+            height: 2px;
+            background: var(--biru-dalam);
+            border-radius: 1px;
+            transition: 0.3s;
+        }
+
+        /* ========== HERO BERANDA ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            background: linear-gradient(160deg, #ffffff 0%, #ebf4ff 40%, #dbeafe 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 179, 237, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(26, 54, 93, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--biru-sangat-muda);
+            color: var(--biru-dalam);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            color: var(--biru-dalam);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--biru-muda);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--teks-sedang);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        .hero .btn-primary {
+            display: inline-block;
+            background: var(--biru-dalam);
+            color: var(--putih);
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(26, 54, 93, 0.2);
+        }
+
+        .hero .btn-primary:hover {
+            background: var(--biru-sedang);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(26, 54, 93, 0.3);
+        }
+
+        .hero-image {
+            margin-top: 3rem;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sedang);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ========== SECTION UMUM ========== */
+        section {
+            padding: 7rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--biru-sedang);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--biru-dalam);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-desc {
+            color: var(--teks-sedang);
+            font-size: 1rem;
+            max-width: 550px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        /* ========== GALERI ========== */
+        #galeri {
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+            background: var(--biru-sangat-muda);
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-halus);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover {
+            box-shadow: var(--shadow-sedang);
+            transform: translateY(-6px);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(to top, rgba(26, 54, 93, 0.85), transparent);
+            color: var(--putih);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .overlay p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* ========== LIGHTBOX ========== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ========== TENTANG ========== */
+        #tentang {
+            background: var(--putih);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--teks-sedang);
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sedang);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ========== ANGGOTA ========== */
+        #anggota {
+            background: var(--cream);
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            background: var(--putih);
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            text-align: center;
+            box-shadow: var(--shadow-halus);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-sedang);
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.2rem;
+            border: 3px solid var(--biru-sangat-muda);
+        }
+
+        .member-card h3 {
+            font-size: 1.1rem;
+            color: var(--biru-dalam);
+            margin-bottom: 0.3rem;
+        }
+
+        .member-card .role {
+            font-size: 0.8rem;
+            color: var(--biru-muda);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ========== TIMELINE KENANGAN ========== */
+        #kenangan {
+            background: var(--putih);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--biru-sangat-muda);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3.5rem;
+            padding-left: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--biru-muda);
+            border: 3px solid var(--putih);
+            box-shadow: 0 0 0 3px var(--biru-sangat-muda);
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--biru-muda);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.3rem;
+            color: var(--biru-dalam);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: var(--teks-sedang);
+            line-height: 1.7;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: var(--biru-dalam);
+            color: var(--biru-sangat-muda);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer span {
+            color: var(--biru-muda);
+        }
+
+        /* ========== RESPONSIF ========== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 1.5rem;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: rgba(255,255,255,0.97);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.2rem;
+                display: none;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav .menu-toggle {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            section {
+                padding: 5rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGASI ==================== -->
+    <nav>
+        <div class="nav-container">
+            <a href="#beranda" class="logo">Pramuka<span>Garuda</span></a>
+            <div class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('active')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#anggota">Anggota</a></li>
+                <li><a href="#kenangan">Kenangan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== BERANDA ==================== -->
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <div class="hero-badge">⚜️ Perjalanan Suci</div>
+            <h1>Sebuah Kisah<br><em>Pramuka Garuda</em></h1>
+            <p>Mengabadikan setiap langkah, setiap peluh, dan setiap tawa dalam bingkai kenangan yang tak akan pernah pudar. Ini adalah cerita kami.</p>
+            <a href="#galeri" class="btn-primary">Jelajahi Kenangan ↴</a>
+            <div class="hero-image">
+                <img src="[GANTI_DENGAN_LINK_FOTO_UTAMA]" alt="Foto Utama Pramuka Garuda">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERI ==================== -->
+    <section id="galeri">
+        <div class="section-container">
+            <p class="section-label">✦ Koleksi</p>
+            <h2 class="section-title">Galeri Kenangan</h2>
+            <p class="section-desc">Setiap foto menyimpan ribuan cerita. Klik untuk melihat lebih dekat.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('[GANTI_DENGAN_LINK_FOTO_1]')">
+                    <img src="[GANTI_DENGAN_LINK_FOTO_1]" alt="Kegiatan 1" loading="lazy">
+                    <div class="overlay"><h3>Latihan Pertama</h3><p>Awal dari segalanya</p></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('[GANTI_DENGAN_LINK_FOTO_2]')">
+                    <img src="[GANTI_DENGAN_LINK_FOTO_2]" alt="Kegiatan 2" loading="lazy">
+                    <div class="overlay"><h3>Penjelajahan</h3><p>Menaklukkan alam</p></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('[GANTI_DENGAN_LINK_FOTO_3]')">
+                    <img src="[GANTI_DENGAN_LINK_FOTO_3]" alt="Kegiatan 3" loading="lazy">
+                    <div class="overlay"><h3>Malam Keakraban</h3><p>Api unggun & tawa</p></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('[GANTI_DENGAN_LINK_FOTO_4]')">
+                    <img src="[GANTI_DENGAN_LINK_FOTO_4]" alt="Kegiatan 4" loading="lazy">
+                    <div class="overlay"><h3>Upacara</h3><p>Hikmat & khidmat</p></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('[GANTI_DENGAN_LINK_FOTO_5]')">
+                    <img src="[GANTI_DENGAN_LINK_FOTO_5]" alt="Kegiatan 5" loading="lazy">
+                    <div class="overlay"><h3>Bakti Sosial</h3><p>Mengabdi untuk sesama</p></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('[GANTI_DENGAN_LINK_FOTO_6]')">
+                    <img src="[GANTI_DENGAN_LINK_FOTO_6]" alt="Kegiatan 6" loading="lazy">
+                    <div class="overlay"><h3>Penyematan</h3><p>Garuda di dada</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TENTANG ==================== -->
+    <section id="tentang">
+        <div class="section-container">
+            <p class="section-label">✦ Cerita Kami</p>
+            <h2 class="section-title">Tentang Perjalanan Ini</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Pramuka Garuda bukan sekadar pencapaian tertinggi dalam Gerakan Pramuka. Ia adalah <strong>bukti ketekunan, dedikasi, dan karakter</strong> yang ditempa melalui waktu.</p>
+                    <p>Perjalanan kami dimulai dari latihan rutin, penjelajahan, bakti masyarakat, hingga akhirnya berdiri tegak menerima Tanda Pramuka Garuda. Situs ini lahir sebagai ruang untuk menyimpan dan mengenang setiap momen berharga itu.</p>
+                </div>
+                <div class="about-image">
+                    <img src="[GANTI_DENGAN_LINK_FOTO_TENTANG]" alt="Tentang Kami" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ANGGOTA ==================== -->
+    <section id="anggota">
+        <div class="section-container">
+            <p class="section-label">✦ Regu</p>
+            <h2 class="section-title">Anggota</h2>
+            <p class="section-desc">Mereka yang berjuang bersama, mengukir nama dalam kebersamaan.</p>
+            <div class="member-grid">
+                <div class="member-card">
+                    <img src="[GANTI_FOTO_ANGGOTA_1]" alt="Anggota 1" class="member-avatar" loading="lazy">
+                    <h3>Nama Anggota</h3>
+                    <p class="role">Pratama</p>
+                </div>
+                <div class="member-card">
+                    <img src="[GANTI_FOTO_ANGGOTA_2]" alt="Anggota 2" class="member-avatar" loading="lazy">
+                    <h3>Nama Anggota</h3>
+                    <p class="role">Wakil</p>
+                </div>
+                <div class="member-card">
+                    <img src="[GANTI_FOTO_ANGGOTA_3]" alt="Anggota 3" class="member-avatar" loading="lazy">
+                    <h3>Nama Anggota</h3>
+                    <p class="role">Sekretaris</p>
+                </div>
+                <div class="member-card">
+                    <img src="[GANTI_FOTO_ANGGOTA_4]" alt="Anggota 4" class="member-avatar" loading="lazy">
+                    <h3>Nama Anggota</h3>
+                    <p class="role">Bendahara</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KENANGAN ==================== -->
+    <section id="kenangan">
+        <div class="section-container">
+            <p class="section-label">✦ Linimasa</p>
+            <h2 class="section-title">Jejak Kenangan</h2>
+            <p class="section-desc">Menelusuri kembali langkah demi langkah yang telah kami lalui.</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p class="timeline-date">September 2023</p>
+                    <h3>Awal Pendaftaran</h3>
+                    <p>Kami memutuskan untuk memulai perjalanan menuju Pramuka Garuda. Penuh semangat dan sedikit ragu.</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">November 2023</p>
+                    <h3>Latihan Intensif</h3>
+                    <p>Setiap akhir pekan diisi dengan latihan fisik, mental, dan keterampilan kepramukaan.</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">Februari 2024</p>
+                    <h3>Penjelajahan Besar</h3>
+                    <p>Tiga hari dua malam menaklukkan medan perbukitan. Hujan, lelah, tapi hati penuh.</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">Mei 2024</p>
+                    <h3>Bakti Masyarakat</h3>
+                    <p>Kami menghabiskan waktu mengajar di desa terpencil. Pelajaran hidup yang sesungguhnya.</p>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">Agustus 2024</p>
+                    <h3>Hari Penyematan</h3>
+                    <p>Akhirnya, Tanda Pramuka Garuda tersemat di dada. Air mata haru tak terbendung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <p>Dibuat dengan <span>♥</span> untuk mengenang perjalanan Pramuka Garuda · 2024</p>
+    </footer>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Lightbox" id="lightbox-img">
+    </div>
+
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Tutup lightbox dengan ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Tutup menu mobile saat link diklik
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('nav ul').classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
